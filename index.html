@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1022">
+    <title>Gửi Thiên Thơ ✦</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <!-- hình dùng chung: vương miện + bảng màu vàng / ruby -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f7e3ad"/>
+                <stop offset=".55" stop-color="#d9b062"/>
+                <stop offset="1" stop-color="#b98a3c"/>
+            </linearGradient>
+            <radialGradient id="ruby" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#ff8a8f"/>
+                <stop offset=".5" stop-color="#d0283d"/>
+                <stop offset="1" stop-color="#7d0f22"/>
+            </radialGradient>
+            <symbol id="crownShape" viewBox="0 0 120 90">
+                <path d="M10 72 L4 24 L32 44 L60 8 L88 44 L116 24 L110 72 Z" fill="url(#gold)"/>
+                <rect x="10" y="76" width="100" height="10" rx="2" fill="url(#gold)"/>
+                <circle cx="4" cy="21" r="4" fill="url(#gold)"/>
+                <circle cx="60" cy="5" r="4.5" fill="url(#gold)"/>
+                <circle cx="116" cy="21" r="4" fill="url(#gold)"/>
+                <circle cx="60" cy="52" r="7" fill="url(#ruby)"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ===== SÂN KHẤU (nằm dưới tấm màn) ===== -->
+    <div class="beams" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+
+    <main class="stage" id="stage">
+        <div class="copy">
+            <header class="head">
+                <p class="eyebrow rv">Gửi riêng cho</p>
+                <h1 class="name" id="name" aria-label="Nguyễn Thị Thiên Thơ">
+                    <span class="name-sm" id="nameSm"></span>
+                    <span class="name-lg" id="nameLg"></span>
+                </h1>
+            </header>
+
+            <div class="foot rv">
+                <div class="chips" id="chips" role="tablist" aria-label="Những điều toả sáng">
+                    <button class="chip on" role="tab" aria-selected="true" data-i="0">
+                        <img src="image/toancanh.jpg" alt=""><span>Toàn cảnh</span>
+                    </button>
+                    <button class="chip" role="tab" aria-selected="false" data-i="1">
+                        <img src="image/vuongmien.jpg" alt=""><span>Vương miện</span>
+                    </button>
+                    <button class="chip" role="tab" aria-selected="false" data-i="2">
+                        <img src="image/nucuoi.jpg" alt=""><span>Nụ cười</span>
+                    </button>
+                    <button class="chip" role="tab" aria-selected="false" data-i="3">
+                        <img src="image/mattoc.jpg" alt=""><span>Mái tóc</span>
+                    </button>
+                </div>
+                <p class="caption" id="caption" aria-live="polite"></p>
+                <button class="cta" id="cta" type="button"><span>Nhận lời khen</span> ✦</button>
+            </div>
+        </div>
+
+        <div class="frame-wrap rv">
+            <figure class="frame" id="frame">
+                <img class="ph on" src="image/toancanh.jpg" alt="Thiên Thơ với vương miện và váy lấp lánh">
+                <img class="ph" src="image/vuongmien.jpg" alt="Chiếc vương miện có viên đá đỏ">
+                <img class="ph" src="image/nucuoi.jpg" alt="Nụ cười nhẹ của Thiên Thơ">
+                <img class="ph" src="image/mattoc.jpg" alt="Mái tóc gợn sóng">
+                <i class="shine"></i>
+            </figure>
+            <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+        </div>
+    </main>
+
+    <div class="rain" id="rain"></div>
+    <div class="hint" id="hint" role="status">Chạm vào ngôi sao đang rơi để mở lời khen ✦</div>
+
+    <button class="music" id="music" type="button" aria-pressed="false" aria-label="Bật / tắt nhạc">
+        <i></i><i></i><i></i><i></i>
+    </button>
+
+    <!-- ===== BÀI THƠ ===== -->
+    <div class="letter" id="letter" hidden>
+        <div class="paper" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+            <div class="seal" aria-hidden="true">
+                <svg viewBox="0 0 120 90"><use href="#crownShape" width="120" height="90"/></svg>
+            </div>
+            <button class="close" id="close" type="button" aria-label="Đóng">&times;</button>
+            <div class="paper-clip">
+                <div class="paper-body" id="paperBody">
+                    <h2 id="letterTitle"></h2>
+                    <div id="letterText"></div>
+                    <p class="sign" id="sign"></p>
+                </div>
+                <div class="paper-foot"><button type="button" id="skip">Hiện toàn bộ</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MÀN NHUNG + MÀN CHỜ (nằm trên cùng, mở ra khi bấm nút) ===== -->
+    <div class="curtain" id="curtain">
+        <div class="panel pl"></div>
+        <div class="panel pr"></div>
+
+        <section class="prelude" id="prelude">
+            <p class="pre-top">Dành riêng cho Thiên Thơ</p>
+
+            <svg class="crown" id="crown" viewBox="0 0 120 90" aria-hidden="true">
+                <g class="crown-fill"><use href="#crownShape" width="120" height="90"/></g>
+                <g class="crown-line" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linejoin="round">
+                    <path class="draw" pathLength="100" d="M10 72 L4 24 L32 44 L60 8 L88 44 L116 24 L110 72 Z"/>
+                    <rect class="draw" pathLength="100" x="10" y="76" width="100" height="10" rx="2"/>
+                    <circle class="draw" pathLength="100" cx="4" cy="21" r="4"/>
+                    <circle class="draw" pathLength="100" cx="60" cy="5" r="4.5"/>
+                    <circle class="draw" pathLength="100" cx="116" cy="21" r="4"/>
+                    <circle class="draw" pathLength="100" cx="60" cy="52" r="7"/>
+                </g>
+            </svg>
+
+            <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+            <p class="pct"><b id="pct">0</b>%</p>
+            <p class="phrase" id="phrase">Thắp sáng ánh đèn…</p>
+
+            <button class="enter" id="enter" type="button" disabled>Mở màn</button>
+        </section>
+    </div>
+
+</body>
+</html>
